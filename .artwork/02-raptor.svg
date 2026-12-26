@@ -253,117 +253,48 @@
     </g>
   </g>
   <defs>
-    <!-- One axial slice repeats around the inner cooling jacket. -->
-    <g id="fin">
-      <path d="M-1-172L1-172L2-125L.6-92Z" fill="#396353"/>
-      <path d="M1-162L2-171L5-152L2-124Z" fill="#0d1d1c"/>
-      <path d="M-3-126L-.7-128L-1-92Z" fill="#df9b73" opacity=".42"/>
-    </g>
-    <g id="flutes">
-      <use xlink:href="#fin" transform="rotate(0)"/>
-      <use xlink:href="#fin" transform="rotate(3)"/>
-      <use xlink:href="#fin" transform="rotate(6)"/>
-      <use xlink:href="#fin" transform="rotate(9)"/>
-      <use xlink:href="#fin" transform="rotate(12)"/>
-      <use xlink:href="#fin" transform="rotate(15)"/>
-      <use xlink:href="#fin" transform="rotate(18)"/>
-      <use xlink:href="#fin" transform="rotate(21)"/>
-      <use xlink:href="#fin" transform="rotate(24)"/>
-      <use xlink:href="#fin" transform="rotate(27)"/>
-    </g>
+    <!-- Keep clear bands between the lip, the bell wall and the glowing throat. -->
     <g id="bell">
-      <circle r="242" fill="#081a16" stroke="#2d4b3c" stroke-width="2.5"/>
-      <circle r="234" fill="url(#bronze)"/>
-      <circle r="228" fill="#12251f"/>
-      <circle r="224" fill="url(#earthshine)"/>
-      <circle cy="5" r="215" fill="#375a49"/>
-      <circle cy="5" r="212" fill="none" stroke="#101f1c" stroke-width="3"/>
-      <circle cy="5" r="209" fill="none" stroke="#86a980" stroke-width="4" stroke-dasharray="1 6"/>
-      <circle cy="10" r="201" fill="#142e27"/>
-      <circle cy="15" r="191" fill="url(#cone)"/>
-      <path d="M-196 -20A200 200 0 0 1 180 -69Q-4 -366 -196 -20Z" fill="#638571"/>
-      <circle cy="9" r="180" fill="none" stroke="#4d745c" stroke-width="1.5"/>
-      <circle cy="11" r="171" fill="none" stroke="#172d27" stroke-width="12" stroke-dasharray="3 19.384"/>
-      <circle cy="13" r="154" fill="url(#earthshine)"/>
-      <circle cy="17" r="145" fill="#0a1715"/>
-      <circle cy="19" r="138" fill="url(#cone)"/>
-      <circle cy="23" r="124" fill="#243e35"/>
-      <circle cy="30" r="112" fill="#111f1d"/>
-      <g transform="translate(0 23)">
-        <use xlink:href="#flutes" transform="rotate(0)"/>
-        <use xlink:href="#flutes" transform="rotate(30)"/>
-        <use xlink:href="#flutes" transform="rotate(60)"/>
-        <use xlink:href="#flutes" transform="rotate(90)"/>
-        <use xlink:href="#flutes" transform="rotate(120)"/>
-        <use xlink:href="#flutes" transform="rotate(150)"/>
-        <use xlink:href="#flutes" transform="rotate(180)"/>
-        <use xlink:href="#flutes" transform="rotate(210)"/>
-        <use xlink:href="#flutes" transform="rotate(240)"/>
-        <use xlink:href="#flutes" transform="rotate(270)"/>
-        <use xlink:href="#flutes" transform="rotate(300)"/>
-        <use xlink:href="#flutes" transform="rotate(330)"/>
-      </g>
-      <circle cy="26" r="113" stroke="#62846a" stroke-width="2.4" fill="none"/>
-      <circle cy="30" r="99" stroke="#365549" fill="#0e1a17" stroke-width="5"/>
-      <circle cy="30" r="94" stroke="#7d8970" stroke-width="1.6" stroke-dasharray="1 9" fill="none"/>
-      <circle cy="30" r="83" stroke="#432c32" stroke-width="3" fill="#1e1d1e"/>
-      <path d="M-219 -8 A218 218 0 0 1 48 -215 A235 235 0 0 0 -219 -8" fill="#d0dfa9"/>
-      <path d="M-195-80A214 214 0 0 1-81-193M115-176A212 212 0 0 1 188-91" stroke="#a6c691" stroke-width="2.4" fill="none"/>
-      <path d="M-176 98A199 199 0 0 0 170 110Q9 326-176 98Z" fill="#63826d" opacity=".68"/>
-      <g id="collar">
-        <use xlink:href="#pin" transform="rotate(0) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(20) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(40) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(60) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(80) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(100) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(120) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(140) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(160) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(180) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(200) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(220) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(240) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(260) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(280) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(300) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(320) translate(0 -235) scale(.84)"/>
-        <use xlink:href="#pin" transform="rotate(340) translate(0 -235) scale(.84)"/>
+      <circle r="242" fill="#0a1d18" stroke="#29473b" stroke-width="2"/>
+      <circle r="225" fill="url(#earthshine)"/>
+      <circle cy="5" r="215" fill="#365949"/>
+      <circle cy="11" r="202" fill="url(#cone)"/>
+      <path d="M-198.93 -24.08A202 202 0 0 1 183.07 -74.37A222 222 0 0 0 -198.93 -24.08Z" fill="#638571"/>
+      <circle cy="13" r="153" fill="url(#bronze)"/>
+      <circle cy="19" r="145" fill="#0c1a18"/>
+      <circle cy="23" r="123" fill="#243e35"/>
+      <circle cy="30" r="111" fill="#111f1d"/>
+      <path d="M-221 -9 A222 222 0 0 1 48 -217 A237 237 0 0 0 -221 -9Z" fill="#d0dfa9"/>
+      <!-- Six recessed fasteners on the outer flange. -->
+      <g id="collar" opacity=".78">
+        <use xlink:href="#pin" transform="translate(0 -233)"/>
+        <use xlink:href="#pin" transform="rotate(60) translate(0 -233)"/>
+        <use xlink:href="#pin" transform="rotate(120) translate(0 -233)"/>
+        <use xlink:href="#pin" transform="rotate(180) translate(0 -233)"/>
+        <use xlink:href="#pin" transform="rotate(240) translate(0 -233)"/>
+        <use xlink:href="#pin" transform="rotate(300) translate(0 -233)"/>
       </g>
     </g>
     <g id="throat">
-      <circle cy="30" r="193" fill="url(#ignition)"/>
-      <circle cy="30" r="89" fill="none" stroke="#f0b78e" stroke-width="1.4" stroke-dasharray="10 4"/>
-      <circle cy="30" r="80" fill="#9d6670"/>
+      <circle cy="30" r="185" fill="url(#ignition)"/>
+      <circle cy="30" r="80" fill="#a36466"/>
       <circle cy="26" r="70" fill="#e7a0af"/>
-      <circle cy="25" r="64" stroke="#ffcb93" stroke-width="2" stroke-dasharray="1 5" fill="none"/>
       <circle cy="23" r="55" fill="url(#chamber)"/>
       <circle cy="20" r="35" fill="#ffe3aa"/>
       <circle cy="18" r="20" fill="#fff1d8"/>
-      <path d="M-72 29A72 72 0 0 0 70 42Q-11 180-72 29Z" fill="#f39c72" opacity=".7"/>
-      <path d="M-51 14A54 54 0 0 1 49 1M-33 25A34 34 0 0 0 30 36" fill="none" stroke="#ffefc4" stroke-width="2.5" opacity=".87"/>
+      <path d="M-51 14A54 54 0 0 1 49 1" fill="none" stroke="#ffefc4" stroke-width="2.5" opacity=".82"/>
     </g>
-    <g id="race">
-      <path d="M0-686V-614M10-684V-675M22-687V-675M34-685V-675" stroke="#284638" stroke-width="4"/>
-      <path d="M-1-681L22-657L61-645L100-621L101-637L61-652L19-664Z" fill="#416855"/>
-      <path d="M3-675L20-661L61-648L99-632" fill="none" stroke="#92a877" stroke-width="1.2"/>
-      <path d="M8-652H33L54-616H28Z" fill="#0f251e"/>
-      <path d="M10-651H29L48-619H29Z" fill="#294a40"/>
-      <use xlink:href="#pin" transform="translate(26 -638)"/>
-      <use xlink:href="#pin" transform="translate(137 -641)"/>
+    <g id="mount">
+      <path d="M-18-668H18L11-627H-11Z" fill="#142c24"/>
+      <path d="M-14-665H14L8-633H-8Z" fill="#375948"/>
+      <use xlink:href="#pin" y="-648" />
     </g>
     <g id="support">
-      <path d="M-198-395L-112-555L0-583L112-555L198-395L0-232Z" fill="#0e231e"/>
-      <path d="M-172-302L-93-551L-28-576M172-302L93-551L28-576" fill="none" stroke="#2a4135" stroke-width="4"/>
-      <path d="M-152-319L-89-542L-34-562M152-319L89-542L34-562" fill="none" stroke="#355447" stroke-width="1.5"/>
-      <path d="M-132-276L-85-446L-7-341L79-449L130-277L0-168Z" fill="#182e26"/>
-      <path d="M-62-527L-76-466L-24-404L-22-232L0-158L22-232L24-404L76-466L62-527Z" fill="#243d32" stroke="#375747" stroke-width="4"/>
-      <path d="M-81-487L-28-409L42-398M81-487L28-409L-42-398" stroke="#2d483c" fill="none" stroke-width="12"/>
-      <path d="M-51-604V-509L-13-447V-220M51-604V-509L13-447V-220" stroke="#5d7f68" stroke-width="9" fill="none"/>
-      <path d="M-51-604V-509L-13-447V-220M51-604V-509L13-447V-220" stroke="#304d3e" stroke-width="5" fill="none"/>
-      <path d="M-27-398H27V-381H-27ZM-27-310H27V-293H-27Z" fill="#638974"/>
-      <path d="M0-511V-265" stroke="#25352d" stroke-width="16" stroke-dasharray="4 6"/>
-      <use xlink:href="#pin" y="-390"/><use xlink:href="#pin" y="-302"/>
+      <path d="M-139-503L-83-579H83L139-503L35-290V-170H-35V-290Z" fill="#132922"/>
+      <path d="M-66-614H66V-553L24-432V-220H-24V-432L-66-553Z" fill="#233e32"/>
+      <path d="M-47-614H47V-556L11-432V-220H-11V-432L-47-556Z" fill="#112720"/>
+      <path d="M-30-396H30V-378H-30Z" fill="#3d5d4e"/>
+      <use xlink:href="#pin" y="-387"/>
     </g>
   </defs>
   <g id="approach">
@@ -374,36 +305,19 @@
       <circle cx="16" cy="15" r="697" fill="#3e5b4f"/>
       <circle cx="13" cy="10" r="669" fill="#1f372f"/>
       <circle r="614" fill="#0c1b17"/>
-      <circle r="695" fill="none" stroke="#325644" stroke-width="5" stroke-dasharray="2 11.22"/>
-      <circle r="683" fill="none" stroke="#87a07b" stroke-width="2"/>
-      <circle r="630" fill="none" stroke="#51735d" stroke-width="4"/>
-      <circle r="605" fill="none" stroke="#365643" stroke-width="10"/>
-      <circle r="595" fill="none" stroke="#61816d" stroke-width="1"/>
-      <circle r="569" fill="none" stroke="#1e352c" stroke-width="34" stroke-dasharray="8 19"/>
-      <use xlink:href="#race" transform="rotate(0)"/>
-      <use xlink:href="#race" transform="rotate(15)"/>
-      <use xlink:href="#race" transform="rotate(30)"/>
-      <use xlink:href="#race" transform="rotate(45)"/>
-      <use xlink:href="#race" transform="rotate(60)"/>
-      <use xlink:href="#race" transform="rotate(75)"/>
-      <use xlink:href="#race" transform="rotate(90)"/>
-      <use xlink:href="#race" transform="rotate(105)"/>
-      <use xlink:href="#race" transform="rotate(120)"/>
-      <use xlink:href="#race" transform="rotate(135)"/>
-      <use xlink:href="#race" transform="rotate(150)"/>
-      <use xlink:href="#race" transform="rotate(165)"/>
-      <use xlink:href="#race" transform="rotate(180)"/>
-      <use xlink:href="#race" transform="rotate(195)"/>
-      <use xlink:href="#race" transform="rotate(210)"/>
-      <use xlink:href="#race" transform="rotate(225)"/>
-      <use xlink:href="#race" transform="rotate(240)"/>
-      <use xlink:href="#race" transform="rotate(255)"/>
-      <use xlink:href="#race" transform="rotate(270)"/>
-      <use xlink:href="#race" transform="rotate(285)"/>
-      <use xlink:href="#race" transform="rotate(300)"/>
-      <use xlink:href="#race" transform="rotate(315)"/>
-      <use xlink:href="#race" transform="rotate(330)"/>
-      <use xlink:href="#race" transform="rotate(345)"/>
+      <circle r="617" fill="none" stroke="#355745" stroke-width="7"/>
+      <use xlink:href="#mount"/>
+      <use xlink:href="#mount" transform="rotate(30)"/>
+      <use xlink:href="#mount" transform="rotate(60)"/>
+      <use xlink:href="#mount" transform="rotate(90)"/>
+      <use xlink:href="#mount" transform="rotate(120)"/>
+      <use xlink:href="#mount" transform="rotate(150)"/>
+      <use xlink:href="#mount" transform="rotate(180)"/>
+      <use xlink:href="#mount" transform="rotate(210)"/>
+      <use xlink:href="#mount" transform="rotate(240)"/>
+      <use xlink:href="#mount" transform="rotate(270)"/>
+      <use xlink:href="#mount" transform="rotate(300)"/>
+      <use xlink:href="#mount" transform="rotate(330)"/>
       <g id="rim-light">
         <path d="M-713 -88A719 719 0 0 1-242-677A727 727 0 0 0-713 -88Z" fill="#d3eaa4"/>
         <path d="M-687 -198A715 715 0 0 1-486 -524" stroke="#d7edb5" stroke-width="3" fill="none"/>
