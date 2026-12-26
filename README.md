@@ -19,7 +19,7 @@ Open a terminal on the left and you can still see the launch across the lake.
 The sky is green, the clouds are turning pink and the engine light reaches
 all the way to your side of the water.
 
-[![A moss green addition and a coral deletion in a terminal beside a rocket rising over a lake at first light.](preview.png)](preview.png)
+[![A terminal shows a sunrise made of colored blocks, Afterglow’s palette and a flight log in coral and moss green. A rocket rises over the lake to the right.](preview.png)](preview.png)
 
 <p align="center">
   <sub>Omarchy’s theme picker shows this illustration. The first wallpaper is <a href="backgrounds/01-flight-14-at-dawn.webp">Flight 14 at Dawn</a>.</sub>
@@ -46,6 +46,13 @@ and notices into `~/.config/omarchy/themes/starship-afterglow`. It leaves your
 current theme active and refuses to replace an existing folder or link.
 From a checkout, `./install --preview` prints the path to the illustration
 without installing anything.
+
+To try the colors before switching, run [`./sample`](sample) from the
+checkout in a true-color terminal. It prints the sunrise, swatches and
+flight log shown above without changing your settings.
+
+If your Deck checkout includes `./tools/sunrise.sh`, run it from Deck
+to preview the same sunrise as an optional Bash greeting in Dawn’s colors.
 
 Press **Super+Ctrl+T** and choose **Starship Afterglow**, or run
 

@@ -40,7 +40,7 @@ for four seconds. The last 12 frames hold the finished drawing.
 
 ## Rebuild the colors and picker
 
-On Omarchy, use Python 3.11 or newer, Node.js, ImageMagick, librsvg
+On Omarchy, use Python 3.11 or newer, ImageMagick, librsvg
 and JetBrainsMono Nerd Font. After changing [the palette](../colors.toml),
 run all three commands. If you changed only the first wallpaper, run
 the last one.
@@ -48,15 +48,18 @@ the last one.
 ```sh
 python3 .artwork/vscode.py
 python3 .artwork/palette.py
-node .artwork/preview.mjs
+./sample --render
 ```
 
 - [vscode.py](vscode.py) renders Omarchy’s installed templates in a temporary
   home, then gives secondary buttons and comments separate colors.
 - [palette.py](palette.py) draws the six swatches and calculates the
   contrast ratios in the [guide](../GUIDE.md).
-- [preview.mjs](preview.mjs) combines the first wallpaper, the terminal
-  colors, the focused border and Omarchy’s icon in the picker illustration.
+- [`./sample`](../sample) prints the sunrise and flight log in a true-color
+  terminal. With `--render`, it places the same drawing and text in the
+  [desktop illustration](desktop.svg.tpl) over Flight 14 at Dawn. Each
+  `▀` holds two pixels, one above the other. The six colors of the sunrise
+  match Dawn and Deck. The paper, swatches and border come from Afterglow.
 
 The [cover](../branding/cover.svg) is a separate composition from Raptor
 with the name set in Fraunces and the description in Instrument Sans.
@@ -67,10 +70,10 @@ before reusing anything.
 ## Check a release
 
 Run [the checks](../check) as a regular user on Omarchy with Python 3.11+,
-ImageMagick, jq and FFmpeg’s ffprobe. They use a temporary home. They check
-the generated colors, the picker, the four stills and two matching intros,
-the archive and the handling of existing installations. The active desktop
-stays untouched.
+ImageMagick, jq and FFmpeg’s ffprobe. They compare the terminal sunrise
+with the one in the picker and check the generated colors, four stills,
+two intros and archive. They use a temporary home to test the installer
+without changing your desktop.
 
 ```sh
 ./check

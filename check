@@ -12,6 +12,8 @@ mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
 
 python3 -B - <<'PY'
 from pathlib import Path
+import re
+from subprocess import check_output
 import sys
 sys.path.insert(0, ".artwork")
 from palette import contrast, illustrations
@@ -31,6 +33,25 @@ for ink, paper, minimum in (
 for name, contents in illustrations().items():
     if (Path("assets") / name).read_text() != contents:
         sys.exit(f"Stale {name}. Run python3 .artwork/palette.py")
+
+# Read both halves of each terminal block and compare them with the picker.
+# Sampling the squares keeps the check independent of local font rendering.
+sample = check_output(["./sample"], text=True).splitlines()
+if not sample or "Starship Afterglow" not in sample[0] or not all(row.endswith("\033[0m") for row in sample):
+    sys.exit("Check the terminal sample title and color resets")
+block = re.compile(r"\033\[38;2;([\d;]+)m\033\[48;2;([\d;]+)m▀")
+pixels = bytearray()
+for row in sample[:7]:
+    cells = block.findall(row)
+    if len(cells) != 14:
+        sys.exit("Expected 14 half blocks in each row of the sunrise")
+    for half in zip(*cells):
+        for rgb in half:
+            pixels.extend(map(int, rgb.split(";")))
+picker = check_output(["magick", "preview.png", "-crop", "280x280+160+332", "+repage",
+                       "-sample", "14x14", "-depth", "8", "rgb:-"])
+if pixels != picker:
+    sys.exit("The terminal sunrise differs from preview.png. Run ./sample --render")
 PY
 
 mkdir -p "$work/editor/.artwork"
@@ -38,7 +59,7 @@ cp colors.toml "$work/editor/"
 cp .artwork/vscode.py "$work/editor/.artwork/"
 python3 "$work/editor/.artwork/vscode.py"
 cmp vscode-theme.json "$work/editor/vscode-theme.json"
-echo 'Palette, contrast, swatches and VS Code colors passed.'
+echo 'Palette, contrast, swatches, terminal sunrise and VS Code colors passed.'
 
 # No install, update or preview may change the current selection.
 theme="$HOME/.config/omarchy/themes/starship-afterglow"

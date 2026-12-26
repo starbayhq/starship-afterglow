@@ -2,15 +2,18 @@
 
 [Install Afterglow](README.md#installation) · [Open the palette](colors.toml) · [Drawings and intros](.artwork/README.md)
 
-In the [picker illustration](preview.png), a terminal covers almost half
-the picture. Cover the other half and you can still find three pieces of
-the picture. Look for the sky behind a selected row, the light on the
-ridges at the top of a window and the sun along its lower edge.
+Run [`./sample`](sample) from the checkout in a true-color terminal.
+Look for the two streaks of light under the sun. You can count six
+blocks in the first reflection and two in the second, just as in the
+[picker illustration](preview.png). The sunrise keeps all six colors
+from Dawn and Deck. The sky behind it turns pine black.
 
 ## Three greens for three jobs
 
-Try these two lines in a terminal. They ask for colors by number so you
-can run them in Dawn, switch to Afterglow and run them again.
+The three green swatches beside the sunrise come from [Afterglow’s
+palette](colors.toml), even if another theme is active. The commands
+below ask your current terminal for colors by number. Try them in Dawn,
+switch to Afterglow and run them again.
 
 ```sh
 printf '\033[31m- T-00:10   Ready for ignition\033[0m\n'
@@ -100,7 +103,7 @@ the result. The [artwork notes](.artwork/README.md) list the tools.
 ```sh
 python3 .artwork/vscode.py
 python3 .artwork/palette.py
-node .artwork/preview.mjs
+./sample --render
 ./check
 ```
 

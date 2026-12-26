@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Show Starship Afterglow in a true-color terminal without changing any settings."""
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import tomllib
+from string import Template
+from xml.sax.saxutils import escape
+
+root = Path(__file__).resolve().parent
+colors = tomllib.loads((root / "colors.toml").read_text())
+
+# Starship Dawn's sunrise, also used by Deck (see licenses/Starship-Dawn.txt).
+# Each ▀ holds two square pixels. Only the paper changes between themes.
+sky = (
+    "     iiii     ",
+    "   iiiiiiii   ",
+    "  yyyyyyyyyy  ",
+    "  yyyyyyyyyy  ",
+    " aaaaaaaaaaaa ",
+    " aaaaaaaaaaaa ",
+    " rrrrrrrrrrrr ",
+    "ssrrrrrrrrrrss",
+    "ssssrrrrrrssss",
+    "cccccccccccccc",
+    "              ",
+    "    aaaaaa    ",
+    "              ",
+    "      aa      ",
+)
+inks = {
+    " ": colors["background"], "i": "#fff1d8", "y": "#ffda98", "a": "#ffab73",
+    "r": "#fb948e", "s": "#486356", "c": "#80c1b2",
+}
+swatches = ("blue", "cyan", "green", "accent", "bright_green",
+            "orange", "red", "bright_magenta", "foreground")
+lines = [
+    [(17, "bright_foreground", "Starship Afterglow")],
+    [],
+    [(17, "muted", "Pine"), (28, "foreground", colors["background"].upper())],
+    [(17, "muted", "Sage"), (28, "foreground", colors["foreground"].upper())],
+    [(17, "muted", "Accent"), (28, "accent", colors["accent"].upper())],
+    [],
+    [(17 + i * 2, ink, "██") for i, ink in enumerate(swatches)],
+    [],
+    [(0, "blue", "flight.log"), (12, "muted", "05:42")],
+    [(0, "red", "- T-00:10   Ready for ignition")],
+    [(0, "green", "+ T+00:01   Liftoff")],
+]
+
+
+def ansi(color, code=38):
+    rgb = ";".join(map(str, bytes.fromhex(color[1:])))
+    return f"\033[{code};2;{rgb}m"
+
+
+def show():
+    paper = ansi(colors["background"], 48)
+    width = max(x + len(label) for row in lines for x, _, label in row)
+    for row, runs in enumerate(lines):
+        line, col = paper + "  ", 0
+        if row * 2 < len(sky):
+            for top, bottom in zip(sky[row * 2], sky[row * 2 + 1], strict=True):
+                line += ansi(inks[top]) + ansi(inks[bottom], 48) + "▀"
+                col += 1
+            line += paper
+        for x, ink, label in runs:
+            line += " " * (x - col) + ansi(colors[ink]) + label
+            col = x + len(label)
+        print(line + " " * (width - col) + "  \033[0m")
+
+
+def render():
+    # 20 × 40 px cells, with the sample starting below the shell command.
+    parts = []
+    for y, row in enumerate(sky):
+        for x, pixel in enumerate(row):
+            if pixel != " ":
+                parts.append(f'<rect x="{20*x}" y="{20*y}" width="20" height="20" fill="{inks[pixel]}"/>')
+    for y, runs in enumerate(lines):
+        for x, ink, label in runs:
+            if label == "██":
+                parts.append(f'<rect x="{20*x}" y="{40*y}" width="40" height="40" fill="{colors[ink]}"/>')
+            else:
+                parts.append(f'<text x="{20*x}" y="{40*y+31}" fill="{colors[ink]}" '
+                             f'xml:space="preserve">{escape(label)}</text>')
+
+    border = re.findall(r"rgba\(([\da-f]{6})([\da-f]{2})\)", colors["hyprland_active_border"], re.I)
+    if not border:
+        raise ValueError("Expected rgba colors in hyprland_active_border")
+    intervals = max(1, len(border) - 1)
+    stops = "".join(
+        f'<stop offset="{i / intervals}" stop-color="#{rgb}" stop-opacity="{int(alpha, 16) / 255}"/>'
+        for i, (rgb, alpha) in enumerate(border)
+    )
+    template = Template((root / ".artwork/desktop.svg.tpl").read_text())
+    overlay = template.substitute(colors, border=stops, sample="".join(parts))
+    layer = subprocess.check_output(["rsvg-convert"], input=overlay.encode())
+    subprocess.run(["magick", "backgrounds/01-flight-14-at-dawn.webp", "-resize", "1920x1200",
+                    "-crop", "1920x1080+0+80", "+repage",
+                    "png:-", "-composite", "-strip", "PNG24:preview.png"], cwd=root, input=layer, check=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--render", action="store_true", help="rebuild preview.png for Omarchy’s theme picker")
+    if parser.parse_args().render:
+        render()
+    else:
+        show()

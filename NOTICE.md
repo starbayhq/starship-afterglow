@@ -10,10 +10,11 @@ picker are outside that grant.
 - [Omarchy](https://github.com/omacom/omarchy) by David Heinemeier Hansson and
   contributors supplies the app templates. The VS Code colors build on
   [Omarchy’s template](https://github.com/omacom/omarchy/blob/v4.6.3/default/themed/vscode-theme.json.tpl).
-  The picker illustration uses Omarchy’s terminal icon.
   [Omarchy notice](licenses/Omarchy.txt)
 - [Starship Dawn](https://github.com/starbayhq/starship-dawn) by Arpit Jalan
   contributed the rose and apricot at the edge of the focused window.
+  Afterglow also adapts Dawn’s [terminal sample and pixel sunrise](https://github.com/starbayhq/starship-dawn/blob/main/sample)
+  and [desktop illustration](https://github.com/starbayhq/starship-dawn/blob/main/.artwork/desktop.svg.tpl).
   [Starship Dawn notice](licenses/Starship-Dawn.txt)
 - [Black Moss](https://github.com/dankunk/omarchy-black-moss-theme) by Daniel
   Kunk inspired the green on near-black palette.
