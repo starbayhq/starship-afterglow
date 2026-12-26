@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="272" viewBox="0 0 1200 272" role="img" aria-labelledby="title desc">
+  <title id="title">Six colors from the launch · Starship Afterglow</title>
+  <desc id="desc">Moss, lichen, spring green, rose, apricot and cream in six engine bells.</desc>
+  <rect width="1200" height="272" fill="#0d110e"/>
+  <g font-family="'JetBrains Mono', 'Liberation Mono', monospace">
+    <g transform="translate(115 107)" fill="#8fb874" text-anchor="middle">
+      <circle r="74" opacity=".14"/>
+      <circle r="65" opacity=".4"/>
+      <circle r="58" fill="#0d110e"/>
+      <circle r="49"/>
+      <path d="M-69 -4A69 69 0 0 1 15 -67A75 75 0 0 0 -69 -4Z"/>
+      <text y="124" font-size="29">#8FB874</text>
+    </g>
+    <g transform="translate(309 107)" fill="#a4cc88" text-anchor="middle">
+      <circle r="74" opacity=".14"/>
+      <circle r="65" opacity=".4"/>
+      <circle r="58" fill="#0d110e"/>
+      <circle r="49"/>
+      <path d="M-69 -4A69 69 0 0 1 15 -67A75 75 0 0 0 -69 -4Z"/>
+      <text y="124" font-size="29">#A4CC88</text>
+    </g>
+    <g transform="translate(503 107)" fill="#b5e294" text-anchor="middle">
+      <circle r="74" opacity=".14"/>
+      <circle r="65" opacity=".4"/>
+      <circle r="58" fill="#0d110e"/>
+      <circle r="49"/>
+      <path d="M-69 -4A69 69 0 0 1 15 -67A75 75 0 0 0 -69 -4Z"/>
+      <text y="124" font-size="29">#B5E294</text>
+    </g>
+    <g transform="translate(697 107)" fill="#e7a0af" text-anchor="middle">
+      <circle r="74" opacity=".14"/>
+      <circle r="65" opacity=".4"/>
+      <circle r="58" fill="#0d110e"/>
+      <circle r="49"/>
+      <path d="M-69 -4A69 69 0 0 1 15 -67A75 75 0 0 0 -69 -4Z"/>
+      <text y="124" font-size="29">#E7A0AF</text>
+    </g>
+    <g transform="translate(891 107)" fill="#ffab73" text-anchor="middle">
+      <circle r="74" opacity=".14"/>
+      <circle r="65" opacity=".4"/>
+      <circle r="58" fill="#0d110e"/>
+      <circle r="49"/>
+      <path d="M-69 -4A69 69 0 0 1 15 -67A75 75 0 0 0 -69 -4Z"/>
+      <text y="124" font-size="29">#FFAB73</text>
+    </g>
+    <g transform="translate(1085 107)" fill="#fff1d8" text-anchor="middle">
+      <circle r="74" opacity=".14"/>
+      <circle r="65" opacity=".4"/>
+      <circle r="58" fill="#0d110e"/>
+      <circle r="49"/>
+      <path d="M-69 -4A69 69 0 0 1 15 -67A75 75 0 0 0 -69 -4Z"/>
+      <text y="124" font-size="29">#FFF1D8</text>
+    </g>
+  </g>
+</svg>

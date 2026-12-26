@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc">
+  <title id="title">How a selection changes contrast · Starship Afterglow</title>
+  <desc id="desc">The same sentence on pine and jade, then in cream on jade and lichen on deep green.</desc>
+  <rect width="1200" height="410" fill="#0d110e"/>
+  <g font-family="'JetBrains Mono', 'Liberation Mono', monospace">
+    <g transform="translate(52 78)" font-size="31">
+      <text fill="#b5c3a8">Terminal</text>
+      <path fill="#0d110e" d="M314 -46H880V24H314Z"/>
+      <text x="342" fill="#b5c3a8">Light reaches the tower.</text>
+      <text x="1096" text-anchor="end" fill="#d0d9bd">10.27∶1</text>
+    </g>
+    <g transform="translate(52 170)" font-size="31">
+      <text fill="#b5c3a8">Same letters</text>
+      <path fill="#2f5147" d="M314 -46H880V24H314Z"/>
+      <text x="342" fill="#b5c3a8">Light reaches the tower.</text>
+      <text x="1096" text-anchor="end" fill="#d0d9bd">4.75∶1</text>
+    </g>
+    <g transform="translate(52 262)" font-size="31">
+      <text fill="#b5c3a8">Selected text</text>
+      <path fill="#2f5147" d="M314 -46H880V24H314Z"/>
+      <text x="342" fill="#fff1d8">Light reaches the tower.</text>
+      <text x="1096" text-anchor="end" fill="#d0d9bd">7.88∶1</text>
+    </g>
+    <g transform="translate(52 354)" font-size="31">
+      <text fill="#b5c3a8">Selected row</text>
+      <path fill="#233d33" d="M314 -46H880V24H314Z"/>
+      <text x="342" fill="#a4cc88">Light reaches the tower.</text>
+      <text x="1096" text-anchor="end" fill="#d0d9bd">6.48∶1</text>
+    </g>
+  </g>
+</svg>

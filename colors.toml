@@ -1,0 +1,43 @@
+# Starship Afterglow for Deck
+mode = "dark"
+
+# Keep the background near black so bright green stands out on focused controls.
+background = "#0d110e"
+dark_background = "#0a0e0b"
+darker_background = "#060a08"
+lighter_background = "#16231c"
+accent = "#a4cc88"
+
+# Sage for reading, warm ivory for the cursor and selected text.
+foreground = "#b5c3a8"
+dark_foreground = "#8ba18c"
+light_foreground = "#d0d9bd"
+bright_foreground = "#e6ecd3"
+muted = "#748e7a"
+
+# The Flight 14 sky behind selected rows. btop writes the accent on top.
+selection = "#233d33"
+# Keep sage readable on jade even in apps that leave selected text unchanged.
+selection_background = "#2f5147"
+selection_foreground = "#fff1d8"
+
+# Pine tips, rose clouds, apricot sun. The top edge stays green.
+hyprland_active_border = "rgba(b5e294ee) rgba(a4cc88ee) rgba(8fb874ee) rgba(e7a0afee) rgba(ffab73ee) 90deg"
+hyprland_inactive_border = "rgba(34564ccc)"
+
+# Keep coral deletions distinct from rose keywords and apricot numbers.
+red = "#ed8372"
+green = "#8fb874"
+yellow = "#e6bf7c"
+blue = "#8fb2c4"
+magenta = "#cb90ad"
+cyan = "#80c1b2"
+orange = "#ffab73"
+brown = "#bf967a"
+
+bright_red = "#ff9b8a"
+bright_green = "#b5e294"
+bright_yellow = "#ffda98"
+bright_blue = "#acd0ef"
+bright_magenta = "#e7a0af"
+bright_cyan = "#a1ded1"

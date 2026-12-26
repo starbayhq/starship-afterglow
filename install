@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Build the same small, data-only theme for the picker and the offline archive.
+set -euo pipefail
+umask 077
+cd -P -- "$(dirname -- "$0")"
+name=starship-afterglow
+files=(
+    LICENSE NOTICE.md licenses/{Black-Moss,Omarchy,Starship-Dawn}.txt
+    colors.toml vscode-theme.json preview.png
+    backgrounds/{01-flight-14-at-dawn,02-raptor,03-green-hour,04-afterimage}.webp
+    backgrounds/intros/{01-flight-14-at-dawn,02-raptor}.mp4
+)
+usage() { echo "Usage: $0 [--preview | --archive]" >&2; exit 2; }
+(( $# <= 1 )) || usage
+case ${1:-} in
+    --preview)
+        [[ -s preview.png ]] || { echo 'Missing preview.png' >&2; exit 1; }
+        printf '%s/preview.png\n' "$PWD"; exit ;;
+    --archive) [[ ! -t 1 ]] || { echo 'Redirect the archive to a file.' >&2; exit 2; } ;;
+    '') ;;
+    *) usage ;;
+esac
+
+for file in "${files[@]}"; do
+    [[ -s $file && -f $file && $(realpath -e -- "$file") == "$PWD/$file" ]] ||
+        { echo "Missing, empty or linked theme file: $file" >&2; exit 1; }
+done
+if [[ ${1:-} == --archive ]]; then
+    LC_ALL=C tar --format=ustar --mtime=@0 --owner=0 --group=0 --numeric-owner --mode=0644 \
+        --transform="s,^,$name/," -cf - -- "${files[@]}" | gzip -n
+    exit
+fi
+
+parent="$HOME/.config/omarchy/themes"
+target="$parent/$name"
+[[ $EUID != 0 && $HOME == /* && $(realpath -m -- "$parent") == "$parent" ]] ||
+    { echo 'Use your own account and an unlinked theme directory.' >&2; exit 1; }
+[[ ! -e $target && ! -L $target ]] ||
+    { echo "Leaving $target untouched. Check your existing copy." >&2; exit 1; }
+
+# Keep incomplete copies outside the picker. Never merge with another install.
+mkdir -p -- "$parent"
+stage=$(mktemp -d -- "${parent%/*}/.afterglow.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+for file in "${files[@]}"; do
+    /usr/bin/install -Dm644 -- "$file" "$stage/$file"
+done
+[[ $(realpath -e -- "$parent") == "$parent" ]] &&
+    mv -T --update=none-fail -- "$stage" "$target" ||
+    { echo 'The destination changed. Check your theme directory.' >&2; exit 1; }
+trap - EXIT
+echo 'Starship Afterglow is in the theme picker. Your current theme is unchanged.'
+echo 'To switch, run omarchy theme set starship-afterglow'
