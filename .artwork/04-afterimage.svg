@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2400" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="4800" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
   <title id="title">Afterimage</title>
   <desc id="desc">An astronaut looks over the green rim of Earth. In the visor, Starship rises through an apricot sun above a lake ringed with pines.</desc>
   <defs>
@@ -108,6 +108,26 @@
       <circle cx="-110" cy="2019" r="1500" fill="url(#earth-halo)"/>
       <g clip-path="url(#earth-disc)">
         <circle cx="-110" cy="2019" r="1463" fill="url(#earth-pacific)"/>
+        <!-- Parallel cuts in the water bend around the eastern islands. -->
+        <g id="ocean-currents" fill="none" stroke-linecap="round">
+          <defs><g id="eddy" stroke="#65987a">
+            <path stroke-width="1.2" d="M0 29Q22 14 56 21C112 33 119-2 156 2Q179 5 164 12"/>
+            <path stroke-width=".65" d="M9 30Q30 18 63 26T118 20Q148 3 158 8M102 13Q119 7 130 1M53 17Q81 23 105 11M5 22Q16 15 42 14"/>
+            <path stroke-width=".54" d="M76 34Q101 40 128 24T190 22M50 28Q79 37 102 31M18 31L41 28M8 15Q27 9 65 14T99 10M110 36Q127 26 147 25"/>
+          </g></defs>
+          <g opacity=".28">
+            <use href="#eddy" transform="translate(148 852) rotate(1) scale(.66 .77)"/>
+            <use href="#eddy" transform="translate(372 781) rotate(11) scale(.98 .73)"/>
+            <use href="#eddy" transform="translate(351 837) rotate(10) scale(1.46 .9)"/>
+            <use href="#eddy" transform="translate(490 880) rotate(15) scale(1.63 .72)"/>
+            <use href="#eddy" transform="translate(344 874) rotate(2) scale(1.38 .87)"/>
+            <use href="#eddy" transform="translate(139 913) rotate(-6) scale(1.45 .8)"/>
+            <use href="#eddy" transform="translate(154 944) rotate(3) scale(1.37 .81)"/>
+            <use href="#eddy" transform="translate(185 825) rotate(-12) scale(.38 .57)"/>
+            <use href="#eddy" transform="translate(27 911) rotate(4) scale(.7 .41)"/>
+          </g>
+          <path stroke="#6da07b" stroke-width=".92" opacity=".32" d="M132 789Q157 776 173 786T234 826M141 786Q172 783 187 810T227 835M139 798Q163 791 177 815T216 840M149 813Q178 845 202 851M203 851Q245 875 282 858T356 843M251 867Q275 862 294 854M251 879Q297 868 322 856M334 841Q374 829 378 810T441 790M336 836Q371 825 373 808T418 780M197 878Q185 918 149 924Q107 932 158 936M181 894Q171 919 133 924T117 939"/>
+        </g>
         <!-- The Pacific coast and the islands off the mainland. -->
         <g fill="url(#earth-land)">
           <path d="M-210 490H865V842L796 816Q764 802 753 804L733 792Q751 808 770 815L754 815Q746 828 717 812L674 803L660 788Q679 796 681 791Q668 779 646 774L628 770L611 756Q591 759 574 752Q563 760 581 765L554 758L567 772Q547 775 540 761L516 756L541 772Q541 780 568 795Q547 794 510 776L491 764Q480 761 481 751Q452 733 408 725L431 736L398 733L376 736Q367 742 359 734L344 740L325 739L317 746Q301 744 303 755L292 757Q279 747 265 747L260 755Q241 754 231 761L227 771L242 775L236 785Q250 793 242 802L233 806L229 813L210 813L194 805L205 800L189 793L194 787L182 781L195 780L181 769L189 760L168 755Q150 767 137 765L152 757Q138 752 116 753L104 764L120 772L150 775Q141 780 128 781L115 790L95 789L92 797L107 805L99 808L112 810L123 822L140 825L129 829L111 829Q126 837 140 838L132 844L145 849L138 859L130 860L126 870L95 876L78 889L61 890L44 905L29 905L33 910Q10 920-17 916L-39 928L-58 921L-75 949L-117 951L-210 988Z"/>
@@ -126,6 +146,12 @@
           <path d="M354 782Q366 790 363 801L359 810L369 818L357 822L355 829L351 824L345 827L338 826L336 831L331 830L329 826L321 830L317 835L308 835L311 842L305 847L293 844L299 839L291 836L300 833L314 824L336 821L346 810L355 809L352 802L357 796Z"/>
           <path d="M246 841L253 836L240 838L247 832L278 827Q295 825 301 817L314 812L306 822L290 831L264 835Z"/>
           <path d="M261 846L273 842L281 843L286 841L291 845L285 851L279 849L266 854L263 851L257 851ZM228 842L240 842L251 847L246 860L236 865L227 859L231 854L221 848L217 844Z"/>
+        </g>
+        <g id="coastal-folds">
+          <path fill="#355b43" d="M-16 787L38 746L26 762L53 750L61 756L86 732L79 752L122 743L103 752L76 754L45 774L11 769ZM-16 845L17 811L60 786L52 797L74 785L56 806L85 817L53 810L43 820L28 814ZM-9 897L43 853L59 852L89 837L81 856L47 860L23 886ZM174 723L203 704L225 708L243 700L218 721L197 711ZM311 740L328 731L345 735L351 725L370 731L386 719L371 735L340 739ZM402 695Q456 714 462 735L433 722L444 718ZM566 742L614 739L673 764L623 750Z"/>
+          <path fill="#122e27" d="M-16 808L49 769L57 765L53 772L80 761L54 782L28 782ZM68 835L98 816L85 837L67 846L79 834ZM249 725L279 706L267 719L281 729L271 738ZM340 819L343 809L353 802L347 817ZM19 889L40 867L54 862L46 878L35 881Z"/>
+          <path fill="none" stroke="#749775" opacity=".72" stroke-width=".85" d="M-5 861L12 854L20 842L31 843L42 831L48 834L62 829L73 818M30 838L63 811L67 813M-7 785L37 755L32 762L53 752M57 754L84 737L76 751M187 717L205 707L216 711L230 708M244 844L274 837L283 828L297 832L309 822M317 825L337 822L351 814L355 788M345 749L369 760L382 762"/>
+          <path fill="#4a7359" d="M208 825L211 823L214 824L212 827ZM242 831L246 829L253 830L248 832ZM249 857L260 853L251 860ZM291 853L305 851L301 855ZM369 813L379 815L374 818ZM314 852L326 846L333 848L327 851ZM354 837L361 834L368 836ZM148 808L166 802L164 808L151 811ZM27 921L42 913L39 920ZM315 764L322 769L317 775ZM182 891L192 886L189 891Z"/>
         </g>
         <!-- Harbour lights and the roads between them. -->
         <g stroke-linecap="round" fill="none">
@@ -171,6 +197,11 @@
         <use href="#earth-harbor" transform="translate(131 840) rotate(57) scale(.48)"/>
         <use href="#earth-harbor" transform="translate(235 844) rotate(9) scale(.64)"/>
         <use href="#earth-harbor" transform="translate(86 791) rotate(22) scale(.6)"/>
+        <g id="night-roads" fill="none" stroke-linecap="round">
+          <path stroke="#e8b468" stroke-width=".72" opacity=".66" d="M1 753L13 744L41 743L58 750L67 745L88 759L96 747M42 896L63 883L98 869L120 863L131 847L116 822L87 807L82 791M124 849L105 844L92 850L72 842L52 856M205 784L195 767L208 756L202 749M206 784L225 790L236 807M238 844L266 834L300 834L312 828L326 831L346 820L358 806L353 787M346 820L356 824M324 832L317 836"/>
+          <path stroke="#ffcf80" stroke-width="1.35" stroke-dasharray=".1 3 .8 2.4 .25 6 .18 2.1 .32 4.2" d="M8 741L20 747L37 745L50 739M83 793L74 814L61 828L52 829L39 846M62 879L89 875L98 866L120 862L128 857M45 895L33 887L6 895M120 821L105 827L94 815L82 815L67 811M114 823L88 840L78 840M239 844L244 849L274 843L289 838L308 838L331 823L337 825L347 818L350 798M202 785L219 776L224 757M348 819L354 801L351 783M364 754L392 758L399 750"/>
+          <path stroke="#fff1b7" stroke-width=".9" stroke-dasharray="1.1 2.4 .15 1.1 .12 4.4 .1 1.4" d="M98 825L103 817L111 818L120 824L128 834M103 829L119 824L129 840M295 833L309 830L326 827L340 820L354 821M337 820L358 814M228 844L253 841M96 870L123 858"/>
+        </g>
         <!-- High, foreshortened cloud bands. -->
         <g fill="url(#earth-wind)">
           <path d="M-162 557Q51 560 199 603L144 593Q174 601 216 608L202 608Q236 618 277 630Q215 612 184 615L170 617Q104 608 99 602Q34 585-18 585L41 596Q-9 592-37 593L-75 585L-162 591Z"/>
@@ -185,6 +216,11 @@
           <path d="M-93 954Q-40 950-10 941Q43 921 77 933L58 934Q100 938 109 960L83 953Q36 947 27 970L59 966Q28 988-12 992L-61 1015L-97 989Z"/>
         </g>
         <path fill="#a4cc88" opacity=".29" d="M-26 570Q95 577 199 603Q99 583-26 570ZM125 624Q187 630 221 643L179 634ZM384 668Q415 676 464 700L433 688ZM608 781Q652 796 696 820Q645 789 608 781Z"/>
+        <g id="cirrus">
+          <path fill="#bbd796" opacity=".67" d="M-4 600Q43 608 92 620L60 616ZM77 623Q116 631 179 646Q127 630 77 623ZM224 641Q274 645 307 666L273 655ZM322 658Q373 659 440 692Q363 660 322 658ZM461 698Q518 705 548 729Q499 703 461 698ZM602 782Q667 813 697 835L660 816ZM-1 623Q56 637 96 654L47 635ZM242 704Q292 709 314 719Q282 708 242 704Z"/>
+          <path stroke="#afd698" stroke-width=".92" fill="none" opacity=".49" d="M12 604Q83 618 149 640M84 628Q144 635 170 649M178 648Q273 674 286 686M346 656Q394 667 433 690M424 699L469 710M541 730Q581 741 628 779M173 672Q231 683 263 704M560 793L623 809"/>
+          <path fill="#8dae70" opacity=".37" d="M27 948Q68 933 102 955L79 947ZM420 948Q452 939 490 951L463 944ZM600 969Q465 918 420 926Q522 931 600 969ZM660 867L767 911L704 882L683 871Z"/>
+        </g>
         <circle cx="-110" cy="2019" r="1456" fill="none" stroke="#80c1a5" stroke-width="14" opacity=".46"/>
         <circle cx="-110" cy="2019" r="1457.2" fill="none" stroke="#a4cc88" stroke-width="5.7"/>
         <circle cx="-110" cy="2019" r="1457.2" fill="none" stroke="#dded9e" stroke-width="4.2"/>
@@ -234,6 +270,11 @@
     <path fill="#122e26" d="M923 900Q1034 850 1159 840L1248 761L1185 733L905 838Z"/>
     <path fill="#081a16" d="M923 882Q1009 855 1109 811Q1148 852 1013 883Z"/>
 
+    <!-- The stitched gusset disappears below the neck ring. -->
+    <g id="gusset" fill="none">
+      <path stroke="#192f27" stroke-width="2" d="M798 1005Q831 943 908 897M935 969L983 956L986 961L1033 945M923 977L977 965L981 970L1038 953"/>
+      <path stroke="#98ad76" stroke-width="1.8" stroke-dasharray="5 4" d="M804 1005Q841 941 908 902M908 1000L989 977L993 982L1029 970"/>
+    </g>
     <g id="collar">
       <path fill="#294a3d" d="M893 836L937 806L1329 607L1547 519L1519 631Q1265 778 931 884Q912 886 903 870Z"/>
       <path fill="#40624e" d="M903 841L969 807Q989 802 1002 827L1006 844L926 874Z"/>
@@ -242,6 +283,13 @@
       <path fill="#537659" d="M907 828C971 822 1125 768 1230 716C1163 759 1022 817 924 841L911 844Z"/>
     </g>
 
+    <g id="helmet-latch">
+      <path fill="none" stroke="#112c24" stroke-width="2.5" d="M922 855Q1053 815 1173 755M923 879Q1039 845 1176 780M967 841L976 863M995 831L1004 852M1072 800L1084 820M1093 789L1105 809"/>
+      <path fill="none" stroke="#80a07d" stroke-width="1.45" d="M916 858Q1053 817 1173 758M969 840L978 862M1075 797L1087 820"/>
+      <path fill="#112c24" d="M1012 828L1059 810L1066 825L1019 844Z"/>
+      <path fill="#75906d" d="M1020 830L1054 816L1057 820L1022 834Z"/>
+      <path fill="#ffca82" d="M1020 830L1035 824L1036 827L1022 834Z"/>
+    </g>
     <g id="helmet">
       <path fill="url(#shell)" d="M840 165C909 28 1140-91 1336-39C1458-13 1568 116 1600 178V555Q1549 579 1453 620L1272 706Q1065 793 925 823C884 829 867 804 850 770Q840 755 850 735Q944 778 1111 667L1406 417L1198 169Z"/>
       <path fill="#436650" d="M1360-14Q1557 58 1600 203V597L1234 695Q1408 535 1376 336Q1344 130 1136 41Q1287 76 1358 159Q1420 225 1438 332Q1476 114 1360-14Z"/>
@@ -254,6 +302,26 @@
       <path fill="url(#sunlit)" d="M836 166Q883 84 981 37Q1061-12 1135-15Q1085 6 1055 33Q923 43 836 166Z"/>
       <path fill="#ffedb8" d="M908 96Q1005 4 1090-10Q1050 5 982 49Z"/>
 
+      <g id="pressure-plate">
+        <defs>
+          <g id="stud">
+            <circle r="5" fill="#1a372b"/>
+            <circle cx=".8" cy=".9" r="3.65" fill="#6c8766"/>
+            <path d="M-1.5 2.35L2.4-1.6" stroke="#244131" stroke-width="1.25"/>
+            <path d="M-4.4-.2A4.55 4.55 0 0 1 .1-4.5" fill="none" stroke="#bfd4a2" stroke-width=".94"/>
+          </g>
+        </defs>
+        <path fill="#44634f" d="M1204-14L1276 10Q1371 46 1415 129L1407 195L1372 203Q1318 89 1165 43L1120 33Z" opacity=".55"/>
+        <path fill="none" stroke="#244337" stroke-width="2.2" opacity=".83" d="M1145-12L1087 23Q1322 36 1395 206L1439 199M1243-4Q1369 46 1419 129L1412 188M1396 570Q1430 539 1441 470L1489 444M1451 100L1463 123Q1549 122 1604 211M1502 484L1514 470L1550 457L1577 428"/>
+        <path fill="none" stroke="#b9c893" opacity=".6" d="M1089 26Q1317 39 1393 209L1437 202M1249 2Q1365 48 1415 128M1399 570Q1433 539 1444 474L1462 464"/>
+        <use href="#stud" x="1117" y="14"/>
+        <use href="#stud" x="1281" y="70"/>
+        <use href="#stud" x="1372" y="146"/>
+        <use href="#stud" x="1426" y="212"/>
+        <use href="#stud" x="1458" y="476"/>
+        <path fill="#152d25" d="M1279 652L1366 607L1376 618L1283 668Q1274 665 1279 652ZM1527 495L1582 463L1608 465V473Z"/>
+        <path fill="none" stroke="#91b18a" opacity=".86" d="M1280 666L1373 618M1522 499L1585 466"/>
+      </g>
       <!-- The dark seal steps away from the shell over the hinge. -->
       <path fill="#a0b28a" d="M816 204C882 64 1027 1 1173 56Q1345 105 1389 272Q1371 279 1379 330C1444 567 1253 668 1009 758L905 744L855 707Z"/>
       <path fill="#e8d7a0" d="M841 159C909 50 1054-19 1213 76Q1114 20 981 58Q897 86 841 159Z"/>
@@ -343,6 +411,11 @@
         <path fill="#ffe3a3" d="M0 3Q-9 16-11 40V111H-8V38Q-8 16 0 3ZM-11 120H-8V202H-11Z"/>
         <path fill="#e8a375" d="M7 118H11V200H7Z"/>
         <path fill="#15241c" d="M-13 116H13V120H-13ZM-13 207H13V210H-13Z"/>
+        <path fill="#26382f" d="M-6 32L-3 20V114H-6ZM-12 82L-20 114V120L-14 118ZM-8 123H-4V206H-8ZM-14 170L-22 194V200L-15 197Z"/>
+        <path fill="#ffdd9d" d="M-27 57L-13 39L-15 44L-26 58L-26 63L-27 64ZM-14 170L-25 194V199L-23 194ZM13 83L20 116L22 118L22 114ZM14 170L26 194V198L24 194Z"/>
+        <path stroke="#112821" stroke-width="1.3" fill="none" d="M-12 47Q0 49 12 47M-13 78Q0 80 13 78M-13 104H13M-13 130H13M-12 162H13M-13 195H13M-12 201H12"/>
+        <path stroke="#f1cb99" stroke-width=".65" opacity=".8" fill="none" d="M-12 48Q-6 49 1 49M-11 79H-4M-12 105H-4M-12 131H5M-12 163H4M-12 196H5M5 128V198M10 65V111"/>
+        <path fill="#efb177" d="M-10 211L-13 269L-11 277ZM10 211L13 277L11 274Z"/>
         <path fill="#fff5d6" d="M-12 210H12L9 228L5 216L0 234L-5 216L-9 228Z"/>
       </g>
       <path fill="#c17b68" d="M730 533Q737 436 798 459Q837 433 874 459Q887 439 922 448Q941 419 965 442Q1008 421 1017 466L1055 511L1098 486Q1090 445 1136 449Q1134 425 1178 428Q1213 380 1244 414Q1277 389 1309 432Q1385 395 1397 464V574H725Z"/>
@@ -354,6 +427,11 @@
       <path fill="#dd896f" d="M786 483Q827 448 863 495Q878 477 899 486Q931 452 956 487Q973 459 997 485Q1021 479 1038 506Q1061 500 1066 530Q1086 493 1114 500Q1111 469 1153 479Q1168 440 1201 469Q1222 435 1257 447L1317 574H785Z"/>
       <path fill="#ad6760" d="M744 527Q758 454 805 473Q828 426 878 480Q906 466 919 501Q961 479 987 512Q1031 489 1055 535Q1094 503 1129 526C1136 487 1177 493 1193 496Q1199 452 1235 472Q1285 405 1340 458V562H744Z"/>
       <path fill="#754f4a" d="M800 536Q874 481 899 525Q970 497 1070 556Q1090 528 1156 518Q1183 489 1254 491V574H800Z"/>
+      <g id="backlit-steam" fill="#ffd397">
+        <path d="M858 479Q883 436 925 466Q891 449 858 479ZM962 480Q969 473 986 477Q973 470 962 480ZM990 476Q997 456 1018 471Q1003 464 990 476ZM1079 466Q1094 462 1101 479Q1090 470 1079 466ZM1124 466Q1158 418 1176 443Q1149 430 1124 466ZM1196 464Q1229 423 1255 448Q1227 432 1196 464Z"/>
+        <path stroke="#ffedc3" stroke-width=".85" fill="none" d="M938 459Q965 424 991 459M1030 483Q1032 470 1046 470M1118 446Q1132 430 1149 433M1207 423Q1223 415 1229 423M1039 425L1041 399M1070 443L1068 406"/>
+        <path fill="#dc9272" d="M891 479Q901 478 919 501Q910 473 891 479ZM976 503Q986 518 999 511Q1010 509 1022 518Q997 491 982 505ZM1081 516Q1105 502 1129 526Q1110 515 1081 516ZM1151 496Q1186 481 1193 496Q1174 472 1151 496Z"/>
+      </g>
       <!-- One cutout for the forest and its foreshortened reflection. -->
       <defs>
         <mask id="banks" maskUnits="userSpaceOnUse" x="660" y="300" width="746" height="280" fill="white">
@@ -395,6 +473,13 @@
       <path fill="url(#sun-path)" d="M978 572H1126Q1019 576 1121 580Q1035 584 1125 588C1063 594 1069 597 1129 603Q1032 609 1146 615Q1047 620 1127 626Q1019 634 1148 645Q1032 650 1117 656C1106 659 1009 664 1114 673Q1022 682 1104 693Q1026 703 1091 711L1049 717L1006 711Q1105 706 987 695Q1108 688 980 677Q1083 664 1013 661Q1069 657 968 653Q1046 648 980 638C1070 631 1048 630 954 624Q1053 618 1008 614Q1066 607 978 605Q1083 601 990 593Q1047 589 972 586Q1066 581 978 572Z"/>
       <path fill="#ffefb8" opacity=".72" d="M1027 573H1081Q1048 575 1084 582Q1053 586 1090 590Q1042 599 1083 604Q1060 604 1052 608L1020 604Q1071 600 1034 594Q1057 591 1027 586Q1059 582 1027 573ZM1016 615Q1053 607 1083 614Q1069 618 1091 620L1052 626ZM1029 635L1054 632L1075 636L1053 638ZM1010 649L1055 644L1081 649L1061 651Z"/>
       <path fill="#f3ac7c" opacity=".62" d="M907 598L967 596L991 598ZM1158 598L1199 595L1227 597ZM901 633L946 631L963 633ZM1164 624L1208 622L1229 624ZM937 666L967 664L1001 666ZM950 705L997 704L1016 705Z"/>
+      <g id="lake-glints">
+        <path fill="#ffcc8c" opacity=".79" d="M823 580L920 579L959 580ZM786 594L875 591L912 592ZM845 615L902 613L916 615ZM840 649L923 647L949 648ZM909 688L959 686L972 688ZM1110 588L1191 586L1260 588ZM1151 579L1266 578L1227 580ZM1134 613L1191 611L1230 613ZM1144 645L1180 643L1199 645ZM1098 668L1150 666L1163 668Z"/>
+        <path fill="#fff1b6" d="M961 584L1043 583L1009 585ZM1065 590L1140 589L1121 591ZM996 611L1078 610L1032 613ZM1053 626L1115 624H1128ZM966 642L1019 641L1032 643ZM1021 666L1065 664L1090 666ZM1030 686L1075 685L1062 686Z"/>
+        <path stroke="#ffd699" stroke-width=".85" opacity=".72" fill="none" d="M791 585L847 584M854 584H872M817 605L904 603M939 610H970M797 621H847M891 638L912 637M1023 655L1061 653M922 712L1001 711M988 721H1038M1147 582H1173M1192 581H1233M1156 594L1263 592M1146 604L1208 602M1097 652L1155 650"/>
+        <use href="#spark" transform="translate(1104 584) scale(.44 .5)" fill="#fff7d5"/>
+        <use href="#spark" transform="translate(991 618) scale(.26 .31)" fill="#ffe9b2"/>
+      </g>
       <use href="#glass" fill="url(#glass-shade)"/>
       <!-- The curved highlights follow the edge of the shield. -->
       <path fill="#ffa861" opacity=".38" d="M726 300Q687 656 957 785L813 758L668 523Z"/>
@@ -403,6 +488,12 @@
       <path fill="#ffd6a3" opacity=".64" d="M722 378C744 215 891 87 1028 69Q779 155 722 378Z"/>
       <path fill="#fff2c6" d="M741 328C780 203 903 97 1025 75C906 102 784 228 741 328Z"/>
       <path fill="#ffdfa3" opacity=".55" d="M757 266Q688 466 788 654Q681 490 757 266Z"/>
+    </g>
+
+    <g id="shield-trim" fill="none">
+      <use href="#glass" stroke="#e4bd81" stroke-width="1.4" opacity=".52"/>
+      <path stroke="#ece5af" stroke-width="1.22" d="M963 69Q1076 29 1187 81M1248 122Q1346 208 1362 302M1376 351Q1389 547 1227 658"/>
+      <path stroke="#dca17c" stroke-dasharray=".6 4.5" stroke-width="2.5" d="M770 628Q821 717 896 748"/>
     </g>
 
     <!-- Lower lip and swivel of the helmet. -->
@@ -414,6 +505,11 @@
       <rect width="50" height="16" rx="8"/>
       <rect y="28" width="50" height="16" rx="8"/>
     </g>
+    <g transform="translate(1416 492) skewX(-12)" fill="none">
+      <path stroke="#74916c" stroke-width="1.6" d="M1 10Q1 16 9 16H42Q49 16 49 9M1 38Q1 44 9 44H42Q49 44 49 37"/>
+      <path stroke="#486648" stroke-width="7.5" stroke-dasharray="1.6 4.6" d="M6 8H44M6 36H44"/>
+      <path stroke="#10281f" stroke-width="1.8" d="M6 5H44M6 33H44"/>
+    </g>
     <g id="swivel" transform="translate(1497 332) rotate(-11)">
       <ellipse cx="6" cy="5" rx="90" ry="114" fill="#0c211c"/>
       <ellipse rx="87" ry="104" fill="url(#shell)"/>
@@ -424,6 +520,22 @@
       <ellipse cx="23" cy="1" rx="63" ry="79" fill="#62806b"/>
       <ellipse cx="27" cy="1" rx="53" ry="68" fill="#224337"/>
       <path fill="#92a985" d="M-35-29Q-18-84 26-78Q69-73 81-33Q58-81 19-75Q-19-72-35-29Z"/>
+      <g id="hinge-rings">
+        <path fill="#3c6150" d="M-25-1A52 68 0 0 1 80 0L65 1A40 55 0 0 0-15 1Z"/>
+        <ellipse fill="none" stroke="#82a483" stroke-width="1.3" cx="27" cy="1" rx="48" ry="61"/>
+        <ellipse fill="none" stroke="#192e26" stroke-dasharray="2.2 4.8" stroke-width="5.5" cx="27" cy="1" rx="43" ry="55"/>
+        <ellipse fill="#547b60" cx="27" cy="1" rx="35" ry="46"/>
+        <ellipse fill="#122e25" cx="30" cy="3" rx="33" ry="44"/>
+        <ellipse fill="#224538" cx="32" cy="3" rx="26" ry="36"/>
+        <path fill="#648769" d="M9 5Q7-19 26-30Q12-13 9 5ZM27 37Q46 36 56 12Q54 32 27 37Z"/>
+        <path fill="#ffbf72" d="M25-60L30-60L28-51Z"/>
+        <path stroke="#9db38a" fill="none" stroke-width="1.7" d="M-30 32Q-57-32-3-72M13-84Q-12-82-27-59M10 75Q56 85 76 35"/>
+        <path stroke="#41583e" fill="none" stroke-width="1.3" d="M-61-44Q-57 10-48 47M-79 1L-66 1M-48-80L-32-64"/>
+        <use href="#stud" x="-63" y="-23"/>
+        <use href="#stud" x="-59" y="25"/>
+        <use href="#stud" x="2" y="91"/>
+        <use href="#stud" x="0" y="-93"/>
+      </g>
     </g>
 
     <!-- The near shoulder folds out of the light. -->
@@ -438,6 +550,12 @@
       <path fill="#436951" d="M1128 1000Q1196 790 1359 711C1209 779 1135 875 1110 1000ZM1199 1000C1232 829 1354 711 1443 728Q1546 744 1600 806C1491 652 1369 657 1238 841Q1281 770 1359 711Q1181 817 1141 1000Z"/>
       <path fill="url(#sunlit)" d="M1110 1000Q1159 816 1344 717Q1170 825 1123 1000Z"/>
       <path fill="#152f25" d="M1128 1000Q1146 964 1199 956L1191 1000ZM1281 1000Q1390 932 1502 1000Q1547 926 1600 896V1000Z"/>
+      <g id="pressure-suit-seams" fill="none">
+        <path stroke="#162f24" stroke-width="3.4" d="M1137 996C1189 849 1312 712 1429 704Q1538 698 1600 797M1326 721Q1432 596 1602 596"/>
+        <path stroke="#9aaf80" stroke-width="1.65" d="M1140 996C1192 849 1315 715 1430 708Q1541 702 1604 807M1339 708Q1436 602 1602 599"/>
+        <path stroke="#a2bd8b" stroke-width="2" stroke-dasharray="5 5" opacity=".69" d="M1147 999C1199 851 1322 725 1431 717Q1548 709 1604 824M1381 672Q1500 592 1603 611"/>
+        <path stroke="#0f2b22" stroke-width="2.4" opacity=".78" d="M1217 913Q1257 871 1310 860M1222 923Q1251 888 1289 881M1493 960Q1542 894 1606 847M1504 964Q1551 908 1610 880"/>
+      </g>
       <!-- A little piece of the same sunrise on the flight patch. -->
       <g id="patch" transform="translate(1404 865) rotate(-6)">
         <path fill="#132e26" stroke="#92a36e" stroke-width="7" d="M-109 45Q-96-108 91-71Q104-69 104-54L104 57Q104 69 91 66Q-4 50-96 58Q-111 60-109 45Z"/>
@@ -446,6 +564,12 @@
         <path fill="#a3b178" d="M-105 53L-39-1L-30 7L-1-17L31 23L48 5L99 64Q-23 45-105 53Z"/>
         <path fill="#657d52" d="M-39-1L-35 10L-25 15L-31 7ZM-1-17L2 1L26 29L33 24ZM48 5L52 17L67 34L75 35Z"/>
         <path fill="#1b3a2f" d="M-104 53L-65 33L-60 33L-37 10L-31 15L-52 37L-19 16L-13 14L0-3L20 25L37 38L29 31L48 18L59 33L67 36L98 63Q-1 44-104 53Z"/>
+        <path fill="#f9e9ae" d="M-39-1L-52 14L-44 10L-39 12L-37 5L-28 10L-30 7ZM-1-17L-17 1L-9-2L-13 5L-4 1L0-4L8 6L7 0L18 9ZM47.8 5L39 14L45 12L52 18Z"/>
+        <path fill="#89a875" d="M-81 46Q-27 33 55 51Q-18 39-81 46ZM33 35L47 22L56 35L45 29Z"/>
+        <circle fill="#ffdc98" cx="-46" cy="-33" r="1.5"/>
+        <circle fill="#ffdc98" cx="36" cy="-54" r="1.1"/>
+        <path fill="none" stroke="#385136" stroke-width="5" stroke-dasharray="1 3.1" d="M-109 45Q-96-108 91-71Q104-69 104-54L104 57Q104 69 91 66Q-4 50-96 58Q-111 60-109 45Z"/>
+        <path fill="none" stroke="#d8d993" stroke-width="1.4" stroke-dasharray="4 2.8" d="M-101 40Q-85-99 87-64Q97-63 97-53L97 52Q97 60 88 58Q-7 44-94 51Q-102 51-101 40Z"/>
       </g>
     </g>
   </g>

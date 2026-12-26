@@ -28,7 +28,7 @@ Flight 14 at Dawn and Raptor each have a short animation made from the
 same drawing. No photographs or files from Omarchy’s wallpaper package
 are needed.
 
-The theme’s repository uses Deck’s project icons. Its cover uses the
+The theme’s repository uses Deck’s project icons. The cover and gallery labels use the
 letterforms of Fraunces and Instrument Sans. The picker uses JetBrains
 Mono Nerd Font. No font files are distributed with the theme.
 

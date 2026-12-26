@@ -8,8 +8,8 @@
 
 <p align="center">
   <a href="#installation">Install</a> &nbsp; ✦ &nbsp;
-  <a href="#the-palette">Palette</a> &nbsp; ✦ &nbsp;
   <a href="#wallpapers">Wallpapers</a> &nbsp; ✦ &nbsp;
+  <a href="#the-palette">Palette</a> &nbsp; ✦ &nbsp;
   <a href="GUIDE.md">Make it yours</a> &nbsp; ✦ &nbsp;
   <a href="#credits-and-license">Credits</a>
 </p>
@@ -139,24 +139,28 @@ The launch appears three times. First you see it from across the lake,
 then from the edge of a tidal channel. In the last picture, look in the
 astronaut’s visor.
 
-[![Clockwise from the top left, Flight 14 at Dawn over the lake, Raptor’s engine bells, Afterimage in a visor and Green Hour among the reeds.](screenshots/wallpapers.webp)](screenshots/wallpapers.webp)
+Open a print for the **8K lossless WebP** (7680 × 4800). The four
+[editable SVGs](.artwork/README.md) keep the original 16∶10 framing.
 
-| Wallpaper | View | Four-second intro |
-| --- | --- | --- |
-| [01 · Flight 14 at Dawn](backgrounds/01-flight-14-at-dawn.webp) | Across the lake, between dark pines | [Liftoff](backgrounds/intros/01-flight-14-at-dawn.mp4) |
-| [02 · Raptor](backgrounds/02-raptor.webp) | Six engine bells beside a crescent moon | [Ignition](backgrounds/intros/02-raptor.mp4) |
-| [03 · Green Hour](backgrounds/03-green-hour.webp) | Moonlight on the water by the tower | |
-| [04 · Afterimage](backgrounds/04-afterimage.webp) | The reflection of the launch high above Earth | |
+<p align="center">
+  <a href="backgrounds/01-flight-14-at-dawn.webp"><img src="assets/prints/01-flight-14-at-dawn.webp" width="24%" alt="01 · Flight 14 at Dawn. A rocket clears the firs above a lake at first light."></a>
+  <a href="backgrounds/02-raptor.webp"><img src="assets/prints/02-raptor.webp" width="24%" alt="02 · Raptor. Six rose and apricot engine bells beside a crescent moon."></a>
+  <a href="backgrounds/03-green-hour.webp"><img src="assets/prints/03-green-hour.webp" width="24%" alt="03 · Green Hour. Steam curls around the tower above a tidal channel."></a>
+  <a href="backgrounds/04-afterimage.webp"><img src="assets/prints/04-afterimage.webp" width="24%" alt="04 · Afterimage. An astronaut’s visor reflects the launch."></a>
+</p>
 
-Press **Super+Ctrl+Space** to pick a wallpaper or use
-`omarchy theme bg next` to cycle through them. Each one is a 3840 × 2400
-lossless WebP. [Open the original drawings](.artwork/README.md) to render
-one for a larger display.
+Watch [Flight 14 at Dawn](backgrounds/intros/01-flight-14-at-dawn.mp4)
+lift off above the pines or see the six engines of
+[Raptor](backgrounds/intros/02-raptor.mp4) ignite in sequence. Each
+silent intro plays once for five seconds at 3840 × 2400. Omarchy then
+shows the original 8K still. Green Hour and Afterimage stay still.
 
-The first two wallpapers have short intros that settle into the still.
-To turn off intros **for every Omarchy theme**, run
-`omarchy theme bg intro disable`. To bring them back, run
+Press **Super+Ctrl+Space** to choose a wallpaper or run
+`omarchy theme bg next` to cycle through them. To skip intros across
+Omarchy, use `omarchy theme bg intro disable`. Turn them back on with
 `omarchy theme bg intro enable`.
+
+[See all four landscapes together](screenshots/wallpapers.webp)
 
 ## Part of Starbay
 

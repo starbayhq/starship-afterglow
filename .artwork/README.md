@@ -12,31 +12,46 @@ change the scene, or the still to see it at desktop size.
 
 Run the commands on this page from the repository root.
 
-## Render one image
+## Vector artwork
 
-For a larger 16∶10 display, use librsvg to make a PNG. Change the
-dimensions to match your screen.
+The four SVGs have native 7680 × 4800 artboards. Flight 14 at Dawn and
+Green Hour keep their original view boxes. Each desktop is a lossless
+16∶10 WebP rendered directly from the paths and gradients.
 
-```sh
-rsvg-convert -w 6144 -h 3840 .artwork/01-flight-14-at-dawn.svg -o flight-14.png
-```
-
-## Rebuild the collection
-
-You need librsvg, ImageMagick with WebP support, Node.js and FFmpeg
-with libx264. The [print script](print.sh) replaces all four 3840 × 2400
-lossless WebPs, the [gallery](../screenshots/wallpapers.webp) and both
-3456 × 2160 intros.
+Use librsvg and ImageMagick with WebP support to rebuild the stills.
+[The exporter](render) compares the decoded WebPs with their renders
+pixel by pixel. It adds the [numbered labels](labels/) only to the
+600 × 718 gallery crops. It also rebuilds the [wide gallery](../screenshots/wallpapers.webp).
 
 ```sh
-bash .artwork/print.sh
+.artwork/render
+./sample --render
 ```
 
-The [animation script](intro.mjs) moves groups in the original drawings.
-Keep the IDs `ascent`, `exhaust`, `cloud` and `reflection` in Flight 14,
-and `throat` in Raptor. Omarchy pairs each clip in `backgrounds/intros/`
-with a still of the same name. The clip runs at 30 frames per second
-for four seconds. The last 12 frames hold the finished drawing.
+## Rebuild the intros
+
+Run [`.artwork/render-intros`](render-intros) with Node.js, librsvg and
+FFmpeg with libx264. To rebuild both the stills and the clips at once,
+the original [`bash .artwork/print.sh`](print.sh) command still works.
+
+The [animation script](intro.mjs) moves named groups in the original
+drawings. The reflection stretches below Flight 14 as it climbs. The
+six Raptor bells light in sequence. Each MP4 contains 150 silent frames
+at 3840 × 2400 and 30 fps. The last 15 frames hold the finished drawing.
+Omarchy matches each intro to its 8K WebP by filename.
+
+## Starship family
+
+[Dawn](https://github.com/starbayhq/starship-dawn) and
+[Afterglow](https://github.com/starbayhq/starship-afterglow) use Fraunces
+for titles, Instrument Sans for labels and JetBrains Mono Nerd Font for
+the terminal. Both use the same 14 × 14 sunrise, with each theme’s own
+background. Dawn frames its scenes at 16∶9 and Afterglow at 16∶10.
+
+Run [`python3 .artwork/check-artwork.py`](check-artwork.py) from the repo
+root to check the terminal against the picker, the SVG references,
+the numbered covers, the lossless 8K stills and the two five-second clips.
+This needs Python 3.11 or newer, ImageMagick and FFmpeg’s ffprobe.
 
 ## Rebuild the colors and picker
 
@@ -70,7 +85,7 @@ before reusing anything.
 ## Check a release
 
 Run [the checks](../check) as a regular user on Omarchy with Python 3.11+,
-ImageMagick, jq and FFmpeg’s ffprobe. They compare the terminal sunrise
+ImageMagick and FFmpeg’s ffprobe. They compare the terminal sunrise
 with the one in the picker and check the generated colors, four stills,
 two intros and archive. They use a temporary home to test the installer
 without changing your desktop.
@@ -88,7 +103,7 @@ tools. Identical release files produce identical archives. Rebuilding the
 illustrations or encoding the clips with different tools can change their
 bytes.
 
-An AI agent tested the installer in an offline Omarchy 4.6.3 virtual
+An earlier edition was tested in an offline Omarchy 4.6.3 virtual
 machine. Dawn stayed active during installation. The trial cycled through
 all four wallpapers, returned to Dawn, checked that Afterglow remembered
 Raptor, then removed Afterglow while Dawn was active.

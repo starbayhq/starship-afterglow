@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Export the four desktop prints and their numbered gallery covers.
+set -euo pipefail
+CDPATH= cd -P -- "$(dirname -- "$0")/.."
+export MAGICK_THREAD_LIMIT=${MAGICK_THREAD_LIMIT:-2}
+mkdir -p -- "${XDG_CACHE_HOME:-$HOME/.cache}"
+scratch=$(mktemp -d "${XDG_CACHE_HOME:-$HOME/.cache}/afterglow-art.XXXXXXXX")
+trap 'rm -rf -- "$scratch"' EXIT
+
+print() {
+  local name=$1 left=$2
+  local desktop="backgrounds/$name.webp"
+  printf 'Rendering %s\n' "$desktop"
+  rsvg-convert -o "$scratch/print.png" ".artwork/$name.svg"
+  [[ $(magick identify -ping -format '%wx%h' "$scratch/print.png") == 7680x4800 ]]
+  magick "$scratch/print.png" -strip -define webp:lossless=true -quality 100 \
+    -define webp:method=3 "$scratch/print.webp"
+  # Catch a lossy encoder or a color conversion before replacing the desktop file.
+  magick compare -metric AE "$scratch/print.png" "$scratch/print.webp" null: 2>"$scratch/difference" || {
+    printf 'Pixels changed during WebP encoding: %s\n' "$(<"$scratch/difference")" >&2
+    return 1
+  }
+  rsvg-convert -o "$scratch/label.png" ".artwork/labels/$name.svg"
+  magick "$scratch/print.png" -resize x718 -crop "600x718+$left+0" +repage \
+    "$scratch/label.png" -composite -strip -quality 92 "$scratch/cover.webp"
+  mv -f -- "$scratch/print.webp" "$desktop"
+  mv -f -- "$scratch/cover.webp" "assets/prints/$name.webp"
+}
+
+print 01-flight-14-at-dawn 410
+print 02-raptor 548
+print 03-green-hour 300
+print 04-afterimage 535
+
+# Keep the original gallery URL useful to existing readers.
+magick montage backgrounds/{01-flight-14-at-dawn,02-raptor,03-green-hour,04-afterimage}.webp \
+  -geometry 720x450+5+5 -tile 2x2 -background '#19221a' -quality 94 "$scratch/gallery.webp"
+mv -f -- "$scratch/gallery.webp" screenshots/wallpapers.webp

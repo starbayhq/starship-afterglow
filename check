@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Check a release on Omarchy without changing a real theme or contacting GitHub.
 set -euo pipefail
+umask 077
 cd -P -- "$(dirname -- "$0")"
-work=$(mktemp -d)
+mkdir -p -- "${HOME:?}/.cache"
+work=$(mktemp -d "$HOME/.cache/afterglow-check.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
+export MAGICK_THREAD_LIMIT=2 TMPDIR="$work" OMARCHY_THEME_HEADLESS=1
 export HOME="$work/test home" OMARCHY_PATH=/usr/share/omarchy XDG_RUNTIME_DIR="$work/run"
 export PATH="$OMARCHY_PATH/bin:$PATH"
 unset DISPLAY WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE DBUS_SESSION_BUS_ADDRESS
@@ -12,8 +15,6 @@ mkdir -m700 "$HOME" "$XDG_RUNTIME_DIR"
 
 python3 -B - <<'PY'
 from pathlib import Path
-import re
-from subprocess import check_output
 import sys
 sys.path.insert(0, ".artwork")
 from palette import contrast, illustrations
@@ -34,25 +35,8 @@ for name, contents in illustrations().items():
     if (Path("assets") / name).read_text() != contents:
         sys.exit(f"Stale {name}. Run python3 .artwork/palette.py")
 
-# Read both halves of each terminal block and compare them with the picker.
-# Sampling the squares keeps the check independent of local font rendering.
-sample = check_output(["./sample"], text=True).splitlines()
-if not sample or "Starship Afterglow" not in sample[0] or not all(row.endswith("\033[0m") for row in sample):
-    sys.exit("Check the terminal sample title and color resets")
-block = re.compile(r"\033\[38;2;([\d;]+)m\033\[48;2;([\d;]+)m▀")
-pixels = bytearray()
-for row in sample[:7]:
-    cells = block.findall(row)
-    if len(cells) != 14:
-        sys.exit("Expected 14 half blocks in each row of the sunrise")
-    for half in zip(*cells):
-        for rgb in half:
-            pixels.extend(map(int, rgb.split(";")))
-picker = check_output(["magick", "preview.png", "-crop", "280x280+160+332", "+repage",
-                       "-sample", "14x14", "-depth", "8", "rgb:-"])
-if pixels != picker:
-    sys.exit("The terminal sunrise differs from preview.png. Run ./sample --render")
 PY
+python3 -B .artwork/check-artwork.py
 
 mkdir -p "$work/editor/.artwork"
 cp colors.toml "$work/editor/"
@@ -81,19 +65,12 @@ awk -F '\t' '$1 ~ /\/starship-afterglow.png$/ && length($2) {found=1} END {exit 
 stills=("$theme"/backgrounds/*.webp)
 clips=("$theme"/backgrounds/intros/*.mp4)
 [[ ${#stills[@]} == 4 && ${#clips[@]} == 2 ]]
-for still in "${stills[@]}"; do
-    name=${still##*/}
-    [[ -s .artwork/${name%.webp}.svg ]]
-    [[ $(magick identify -format '%wx%h' "$still") == 3840x2400 ]]
-    [[ $(head -c 16 "$still" | tail -c 4) == VP8L ]]
-done
-for i in 0 1; do
-    clip=${clips[i]}
-    [[ $(omarchy-theme-bg-boot-intro --resolve-only "${stills[i]}") == "$clip" ]]
-    ffprobe -v error -of json -show_streams "$clip" | jq -e '
-      .streams | length == 1 and (.[0] | .codec_name == "h264" and
-      .width == 3456 and .height == 2160 and .r_frame_rate == "30/1" and
-      .nb_frames == "120" and (.duration | tonumber) == 4)' >/dev/null
+for i in "${!stills[@]}"; do
+    still=${stills[i]}
+    cmp "$still" "backgrounds/${still##*/}"
+    expected=${clips[i]:-}
+    [[ $(omarchy-theme-bg-boot-intro --resolve-only "$still") == "$expected" ]]
+    if [[ $expected ]]; then cmp "$expected" "backgrounds/intros/${expected##*/}"; fi
 done
 omarchy agent look theme "$theme" --out "$work/preview.png"
 [[ -s $work/preview.png ]]
@@ -119,3 +96,17 @@ ln -s "$work/cover" "$work/starship-afterglow/preview.png"
 if "$work/starship-afterglow/install" --archive > "$work/invalid" 2>&1; then exit 1; fi
 grep -Fq 'linked theme file: preview.png' "$work/invalid"
 echo 'Existing edits, valid links, broken links and active theme preserved.'
+
+# The installation above left Dawn selected. Switch only inside the isolated home.
+grep -q OMARCHY_THEME_HEADLESS /usr/bin/omarchy-theme-set
+unlink "$theme"
+mv "$work/moved" "$theme"
+cp colors.toml "$theme/"
+omarchy-theme-set starship-afterglow
+[[ $current/background -ef $current/theme/backgrounds/01-flight-14-at-dawn.webp ]]
+cmp colors.toml "$current/theme/colors.toml"
+cmp vscode-theme.json "$current/theme/vscode-theme.json"
+mkdir -p "$HOME/.local/state/omarchy/toggles"
+touch "$HOME/.local/state/omarchy/toggles/background-intros-off"
+[[ -z $(omarchy-theme-bg-boot-intro --resolve-startup) ]]
+echo 'Omarchy staged Flight 14 at Dawn and respected the intro setting.'
